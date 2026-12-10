@@ -44,3 +44,73 @@ This project applies core systems and software engineering principles to mobile 
 │ (Activities │ │ Threads     │
 │ & Adapter)  │ │ (Socket I/O)│
 └─────────────┘ └─────────────┘
+
+```
+
+## Project Structure
+```text
+app/src/main/
+├── java/
+│   ├── Classes/
+│   │   ├── Adapter.java               # RecyclerView Adapter & ViewHolder pattern
+│   │   ├── MessagesData.java          # Immutable message payload model
+│   │   └── User.java                  # Serializable user & contact domain entity
+│   └── com/example/mychatapp/
+│       ├── LoginActivity.java         # XMPP connection initialization & authentication
+│       ├── RegisterActivity.java      # In-band XMPP account creation
+│       ├── SelecttContactActivity.java# Session routing & chat initiation
+│       ├── AddContactsActivity.java   # XMPP Roster entry & subscription creation
+│       └── ChatActivity.java          # Full-duplex chat session & listener management
+└── res/
+├── layout/                        # XML view hierarchies & item templates
+└── values/                        # String resources, themes & server configuration
+```
+## Tech Stack
+
+* Language: Java 8
+
+* Platform: Android SDK (Min SDK 31 / Target SDK 32)
+
+* Messaging Protocol & SDK: XMPP via Ignite Realtime Smack 4.2.0 (smack-tcp, smack-android, smack-experimental)
+
+* UI & Architecture Components: AndroidX AppCompat, Material Components, ConstraintLayout, RecyclerView, ViewBinding
+
+* Backend Infrastructure: Docker-hosted XMPP server (Openfire / ejabberd)
+
+
+## Getting Started
+### Prerequisites
+* Android Studio (Arctic Fox or newer) with JDK 8+.
+
+* A running XMPP Server (e.g., Openfire or ejabberd via Docker) accessible on port 5222 with In-Band Registration enabled.
+
+### Configuration & Build
+
+1. Clone the repository:
+
+```code
+git clone [https://github.com/](https://github.com/)<your-username>/pulse-xmpp-android.git`
+cd pulse-xmpp-android`
+```
+
+2. Configure the XMPP Server IP:
+
+Open `app/src/main/res/values/strings.xml` and update `ipAddress` to point to your XMPP server host (use `10.0.2.2` when running on the Android Emulator against `localhost`):
+
+```code
+<string name="ipAddress">10.0.2.2</string>`
+```
+3. Build and Run:
+
+* Open the project in Android Studio and allow Gradle to sync dependencies.
+
+* Run the app configuration on an Android emulator or physical device (API 31+).
+
+## Roadmap & Future Enhancements
+* [ ] Transport Layer Security: Enable TLS certificate validation and SASL SCRAM-SHA-1 authentication for production deployments.
+* [ ] Modern Concurrency: Migrate legacy AsyncTask workers to ExecutorService / Kotlin Coroutines with LiveData / StateFlow.
+* [ ] Local Persistence: Integrate Room (SQLite) for offline message caching and chat history retrieval.
+* [ ] End-to-End Encryption: Enable Smack's OMEMO module (smack-omemo) for multi-device E2EE messaging.
+
+## License
+This project is available for portfolio review and educational reference. Contact the author for commercial inquiries or custom mobile/real-time systems development.
