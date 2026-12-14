@@ -107,7 +107,7 @@ Open `app/src/main/res/values/strings.xml` and update `ipAddress` to point to yo
 * Run the app configuration on an Android emulator or physical device (API 31+).
 
 ## Screenshots
-![image alt](https://github.com/drashtymajmudar/ecovend-sim/blob/e6eff4956723a8eeccfcb286385fd3905411655d/assets/Screenshot%202026-12-07%20185008.png)
+![image alt](https://github.com/drashtymajmudar/PulseXMPP/blob/3661b38219c864a07ee6daa7b1d09688d9ac0bcb/screenshots.png)
 
 ## Demo
 [![PulseXMPP Demo video](https://img.youtube.com/vi/SBzlvKCKOv0/0.jpg)](https://www.youtube.com/watch?v=SBzlvKCKOv0)
