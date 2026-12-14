@@ -90,7 +90,7 @@ public class AddContactsActivity extends AppCompatActivity {
             InetAddress addr = null;
             String phone = user.getPhone();
             String pwd = user.getPassword();
-            String jid = contactUser.getPhone() + "@host.docker.internal";
+            String jid = contactUser.getPhone() + "@"+ getString(R.string.domainName);
             BareJid bjid = null;
             String fname = contactUser.getFirstName();
             try {
@@ -107,7 +107,7 @@ public class AddContactsActivity extends AppCompatActivity {
             };
             DomainBareJid serviceName = null;
             try {
-                serviceName = JidCreate.domainBareFrom("host.docker.internal");
+                serviceName = JidCreate.domainBareFrom(getString(R.string.domainName));
 
             } catch (XmppStringprepException e) {
                 e.printStackTrace();
@@ -117,14 +117,17 @@ public class AddContactsActivity extends AppCompatActivity {
             } catch (XmppStringprepException e) {
                 Log.e("", e.toString());
             }
-            XMPPTCPConnectionConfiguration config = XMPPTCPConnectionConfiguration.builder()
-                    .setUsernameAndPassword(phone, pwd)
-                    .setPort(5222)
-                    .setSecurityMode(ConnectionConfiguration.SecurityMode.disabled)
-                    .setXmppDomain(serviceName)
-                    .setHostnameVerifier(verifier)
-                    .setHostAddress(addr)
-                    .build();
+            XMPPTCPConnectionConfiguration config = null;
+
+                config = XMPPTCPConnectionConfiguration.builder()
+                        .setUsernameAndPassword(phone, pwd)
+                        .setPort(5222)
+                        .setSecurityMode(ConnectionConfiguration.SecurityMode.disabled)
+                        .setXmppDomain(serviceName)
+                        .setHostnameVerifier(verifier)
+                        .setHostAddress(addr)
+                        .build();
+
             mConnection = new XMPPTCPConnection(config);
             try {
                 mConnection.connect();
@@ -143,7 +146,7 @@ public class AddContactsActivity extends AppCompatActivity {
                             Log.e("", "NotConnectedException");
 
                         }
-                    r.createEntry(bjid, fname, null);
+                    r.createItemAndRequestSubscription(bjid, fname, null);
                     r.setSubscriptionMode(Roster.SubscriptionMode.accept_all);
 
                     for(RosterEntry entry:r.getEntries()){

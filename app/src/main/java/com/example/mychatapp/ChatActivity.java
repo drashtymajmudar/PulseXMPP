@@ -91,7 +91,7 @@ public class ChatActivity extends AppCompatActivity {
                 String messageSend = sendMessageEt.getText().toString();
                 sendMessageEt.setText("");
                 if(messageSend.length() > 0 ){
-                    sendMessage(messageSend,contactUser.getPhone()+"@host.docker.internal");
+                    sendMessage(messageSend,contactUser.getPhone()+"@"+getString(R.string.domainName));
                 }
             }
         });
@@ -117,11 +117,9 @@ public class ChatActivity extends AppCompatActivity {
 
             ChatManager chatManager = ChatManager.getInstanceFor(mConnection);
             Chat chat = chatManager.chatWith(jid);
-            Message newMessage = new Message();
-            newMessage.setBody(messageSend);
 
             try {
-                chat.send(newMessage);
+                chat.send(messageSend);
                 MessagesData data = new MessagesData("You:",messageSend);
                 mMessagesData.add(data);
                 mAdapter.notifyDataSetChanged();
@@ -152,19 +150,21 @@ public class ChatActivity extends AppCompatActivity {
                 };
                 DomainBareJid serviceName = null;
                 try {
-                    serviceName = JidCreate.domainBareFrom("host.docker.internal");
+                    serviceName = JidCreate.domainBareFrom(getString(R.string.domainName));
                 } catch (XmppStringprepException e) {
                     e.printStackTrace();
                 }
-                XMPPTCPConnectionConfiguration config = XMPPTCPConnectionConfiguration.builder()
-                        .setUsernameAndPassword(user.getPhone(),user.getPassword())
-                        .setPort(5222)
-                        .setSecurityMode(ConnectionConfiguration.SecurityMode.disabled)
-                        .setXmppDomain(serviceName)
-                        .setHostnameVerifier(verifier)
-                        .setHostAddress(addr)
-                        .setDebuggerEnabled(true)
-                        .build();
+                XMPPTCPConnectionConfiguration config = null;
+
+                    config = XMPPTCPConnectionConfiguration.builder()
+                            .setUsernameAndPassword(user.getPhone(),user.getPassword())
+                            .setPort(5222)
+                            .setSecurityMode(ConnectionConfiguration.SecurityMode.disabled)
+                            .setXmppDomain(serviceName)
+                            .setHostnameVerifier(verifier)
+                            .setHostAddress(addr)
+                            .build();
+
                 mConnection = new XMPPTCPConnection(config);
 
                 try {
@@ -175,7 +175,7 @@ public class ChatActivity extends AppCompatActivity {
 
                         Log.e("", "run: auth done and connected successfully" );
                         ChatManager chatManager = ChatManager.getInstanceFor(mConnection);
-                        chatManager.addListener(new IncomingChatMessageListener() {
+                        chatManager.addIncomingListener(new IncomingChatMessageListener() {
                             @Override
                             public void newIncomingMessage(EntityBareJid from, Message message, Chat chat) {
                                 MessagesData data = new MessagesData(from.toString()+":",message.getBody().toString());
@@ -231,7 +231,7 @@ public class ChatActivity extends AppCompatActivity {
                         return false;
                     }
                 };
-                DomainBareJid serviceName = JidCreate.domainBareFrom("host.docker.internal");
+                DomainBareJid serviceName = JidCreate.domainBareFrom(getString(R.string.domainName));
 
                 XMPPTCPConnectionConfiguration config = XMPPTCPConnectionConfiguration.builder()
                         .setUsernameAndPassword(user.getPhone(), user.getPassword())
