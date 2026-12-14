@@ -107,7 +107,7 @@ public class RegisterActivity extends AppCompatActivity {
                 };
                 DomainBareJid serviceName = null;
                 try {
-                    serviceName = JidCreate.domainBareFrom("host.docker.internal");
+                    serviceName = JidCreate.domainBareFrom(getString(R.string.domainName));
                 } catch (XmppStringprepException e) {
                     e.printStackTrace();
                 }
@@ -117,7 +117,6 @@ public class RegisterActivity extends AppCompatActivity {
                         .setXmppDomain(serviceName)
                         .setHostnameVerifier(verifier)
                         .setHostAddress(addr)
-                        .setDebuggerEnabled(true)
                         .build();
 
                 mConnection = new XMPPTCPConnection(config);

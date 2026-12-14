@@ -46,6 +46,7 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
                 setUser();
                 login();
             }
@@ -112,7 +113,7 @@ public class LoginActivity extends AppCompatActivity {
                         return false;
                     }
                 };
-                DomainBareJid serviceName = JidCreate.domainBareFrom("host.docker.internal");
+                DomainBareJid serviceName = JidCreate.domainBareFrom(getString(R.string.domainName));
 
                 XMPPTCPConnectionConfiguration config = XMPPTCPConnectionConfiguration.builder()
                         .setUsernameAndPassword(user.getPhone(), user.getPassword())
@@ -127,13 +128,13 @@ public class LoginActivity extends AppCompatActivity {
                 mConnection.connect();
                 mConnection.login();
                 if (mConnection.isConnected() && mConnection.isAuthenticated()) {
-                        Log.i("", "connection established");
+                        Log.i("LoginActivity", "connection established");
                         taskResult= true;
                 }
                 mConnection.disconnect();
             } catch (Exception e) {
                 taskResult=false;
-                Log.e("Exception", e.toString());
+                Log.e("LoginActivity", "XMPP login failed", e);
             }
             return "";
 

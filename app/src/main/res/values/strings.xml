@@ -14,5 +14,6 @@
     <string name="title_activity_contacts">ContactsActivity</string>
     <string name="title_activity_chat2">ChatActivity2</string>
     <string name="title_activity_select_contact">SelectContact</string>
-    <string name="ipAddress">172.31.219.120</string>
+    <string name="ipAddress">10.0.0.114</string>
+    <string name="domainName">desktop-jb7cnl4</string>
 </resources>

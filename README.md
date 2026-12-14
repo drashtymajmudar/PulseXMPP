@@ -106,6 +106,12 @@ Open `app/src/main/res/values/strings.xml` and update `ipAddress` to point to yo
 
 * Run the app configuration on an Android emulator or physical device (API 31+).
 
+## Screenshots
+![image alt](https://github.com/drashtymajmudar/ecovend-sim/blob/e6eff4956723a8eeccfcb286385fd3905411655d/assets/Screenshot%202026-12-07%20185008.png)
+
+## Demo
+[![PulseXMPP Demo video](https://img.youtube.com/vi/SBzlvKCKOv0/0.jpg)](https://www.youtube.com/watch?v=SBzlvKCKOv0)
+
 ## Roadmap & Future Enhancements
 * [ ] Transport Layer Security: Enable TLS certificate validation and SASL SCRAM-SHA-1 authentication for production deployments.
 * [ ] Modern Concurrency: Migrate legacy AsyncTask workers to ExecutorService / Kotlin Coroutines with LiveData / StateFlow.
